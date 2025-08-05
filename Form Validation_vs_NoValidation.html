@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>novalidate Example</title>
+</head>
+<body>
+
+
+  <h1>Form with novalidate</h1>
+  <form action="/submit"  target="_blank" method="post" id="myForm" novalidate onsubmit="return validateForm(event)">
+  Email:<input type="email" id="email" required>
+<input type="datetime-local" />
+<input type="file" name="fileSubmission" accept="image/x-png,image/gif,image/jpeg"  multiple/>
+  <button type="submit">Submit with Validation</button>
+  <button type="submit" formnovalidate>Submit without Validation</button>
+</form>
+
+<script>
+function validateForm(event) {
+  // Skip validation if the novalidate attributs present
+  const form = document.getElementById("myForm");
+
+  // Check if novalidate is present
+  if (form.hasAttribute("novalidate")) {
+    console.log("Skipping JavaScript validation due to 'novalidate'.");
+    return true; // Allow submission
+  }
+
+  // Skip validation if the formnovalidate button was clicked
+  if (event.submitter.hasAttribute("formnovalidate")) {
+    return true; // Allow submission without validation
+  }
+
+  // Perform validation
+  const email = document.getElementById("email").value;
+  if (!email) {
+    alert("Email is required!");
+    return false; // Prevent form submission
+  }
+  return true; // Allow form submission
+}
+</script>
+
+</body>
+</html>
